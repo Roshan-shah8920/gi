@@ -1,13 +1,15 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
+
 import router from "./routes/user.js";
-import connectDB from "./config/mongodb.js";
 import productrouter from "./routes/product.js";
-import connectCloudinary from "./config/cloudinary.js";
 import Searchrouter from "./routes/productRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
+
+import connectDB from "./config/mongodb.js";
+import connectCloudinary from "./config/cloudinary.js";
 
 const app = express();
 const port = process.env.PORT || 4000;
@@ -19,19 +21,18 @@ connectCloudinary();
 // ✅ Middleware
 app.use(express.json());
 
-// ✅ CORS setup (iPhone, desktop, production)
-app.use(
-  cors({
-    origin: [
-      "http://localhost:3000",       // React default port
-      "http://localhost:5173",       // Vite dev port
-      "http://192.168.1.100:5173",   // Mobile testing (PC local IP)
-      "https://aapkiwebsite.com",    // Production domain
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true,
-  })
-);
+// ✅ CORS setup
+app.use(cors({
+  origin: [
+    "https://gi-csb3.onrender.com",
+    "https://your-frontend-domain.com",
+    "http://localhost:5173"
+  ],
+  methods: ["GET","POST","PUT","DELETE"],
+  credentials: true,
+}));
+
+
 
 // ✅ API Routes
 app.use("/api/auth", router);
